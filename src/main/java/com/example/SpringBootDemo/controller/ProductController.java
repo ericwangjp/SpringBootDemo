@@ -1,5 +1,6 @@
 package com.example.SpringBootDemo.controller;
 
+import com.example.SpringBootDemo.common.ErrorCode;
 import com.example.SpringBootDemo.common.Result;
 import com.example.SpringBootDemo.dto.ProductDTO;
 import com.example.SpringBootDemo.entity.Product;
@@ -44,7 +45,7 @@ public class ProductController {
     public Result<ProductDTO> getProductById(@PathVariable long id){
         ProductDTO productDTO = productService.getProductById(id);
         if (productDTO == null) {
-            return Result.error(404, "产品不存在");
+            return Result.error(ErrorCode.NOT_FOUND.getCode(), "产品不存在");
         }
         return Result.success(productDTO);
     }

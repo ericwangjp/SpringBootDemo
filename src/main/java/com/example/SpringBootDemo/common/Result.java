@@ -7,10 +7,18 @@ public class Result<T> {
 
     public static <T> Result<T> success(T data) {
         Result<T> result = new Result<>();
-        result.code = 200;
-        result.message = "success";
+        result.code = ErrorCode.SUCCESS.getCode();
+        result.message = ErrorCode.SUCCESS.getMessage();
         result.data = data;
         return result;
+    }
+
+    public static <T> Result<T> error(ErrorCode errorCode) {
+        return error(errorCode.getCode(), errorCode.getMessage());
+    }
+
+    public static <T> Result<T> error(ErrorCode errorCode, String message) {
+        return error(errorCode.getCode(), message);
     }
 
     public static <T> Result<T> error(int code, String message) {
