@@ -117,7 +117,7 @@ curl -X POST http://localhost:8080/api/products/add \
   -d '{"name":"测试商品","price":99.00,"stock":10,"userId":1}'
 
 # 更新产品
-curl -X POST http://localhost:8080/api/products/update \
+curl -X PUT http://localhost:8080/api/products/update \
   -H "Content-Type: application/json" \
   -d '{"id":1,"name":"新名字","price":199.00,"stock":50,"userId":1}'
 
@@ -133,7 +133,7 @@ curl -X DELETE http://localhost:8080/api/products/1
 | GET | `/api/products/{id}` | `id`（路径参数） | 按 ID 查询产品 |
 | GET | `/api/products/queryByName` | `name`（必填） | 按产品名称模糊搜索 |
 | POST | `/api/products/add` | JSON body：`name`、`price`、`stock`、`userId` | 新增产品 |
-| POST | `/api/products/update` | JSON body：`id`、`name`、`price`、`stock`、`userId` | 更新产品 |
+| PUT | `/api/products/update` | JSON body：`id`、`name`、`price`、`stock`、`userId` | 更新产品 |
 | DELETE | `/api/products/{id}` | `id`（路径参数） | 删除产品 |
 
 ## 开源协议

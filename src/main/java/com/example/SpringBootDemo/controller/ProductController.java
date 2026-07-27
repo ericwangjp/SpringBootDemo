@@ -30,7 +30,7 @@ public class ProductController {
         return Result.success(productService.addProduct(productDTO));
     }
 
-    @PostMapping("/update")
+    @PutMapping("/update")
     public Result<ProductDTO> updateProduct(@RequestBody ProductDTO productDTO){
         return Result.success(productService.updateProduct(productDTO));
     }
