@@ -5,7 +5,11 @@
 ## 功能
 
 - 查询产品列表 — `GET /api/products/list`
+- 按 ID 查询产品 — `GET /api/products/{id}`
 - 按名称模糊查询产品 — `GET /api/products/queryByName?name=键盘`
+- 新增产品 — `POST /api/products/add`
+- 更新产品 — `POST /api/products/update`
+- 删除产品 — `DELETE /api/products/{id}`
 
 ## 技术栈
 
@@ -101,8 +105,24 @@ mvn spring-boot:run
 # 查询所有产品
 curl http://localhost:8080/api/products/list
 
+# 按 ID 查询产品
+curl http://localhost:8080/api/products/1
+
 # 按名称模糊查询
 curl http://localhost:8080/api/products/queryByName?name=键盘
+
+# 新增产品
+curl -X POST http://localhost:8080/api/products/add \
+  -H "Content-Type: application/json" \
+  -d '{"name":"测试商品","price":99.00,"stock":10}'
+
+# 更新产品
+curl -X POST http://localhost:8080/api/products/update \
+  -H "Content-Type: application/json" \
+  -d '{"id":1,"name":"新名字","price":199.00,"stock":50}'
+
+# 删除产品
+curl -X DELETE http://localhost:8080/api/products/1
 ```
 
 ## 接口说明
@@ -110,7 +130,11 @@ curl http://localhost:8080/api/products/queryByName?name=键盘
 | 方法 | 路径 | 参数 | 说明 |
 |------|------|------|------|
 | GET | `/api/products/list` | 无 | 获取所有产品列表 |
+| GET | `/api/products/{id}` | `id`（路径参数） | 按 ID 查询产品 |
 | GET | `/api/products/queryByName` | `name`（必填） | 按产品名称模糊搜索 |
+| POST | `/api/products/add` | JSON body：`name`、`price`、`stock` | 新增产品 |
+| POST | `/api/products/update` | JSON body：`id`、`name`、`price`、`stock` | 更新产品 |
+| DELETE | `/api/products/{id}` | `id`（路径参数） | 删除产品 |
 
 ## 开源协议
 
