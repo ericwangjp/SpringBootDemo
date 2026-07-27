@@ -14,7 +14,7 @@
 | Spring Boot | 4.1.0 |
 | Java | 17 |
 | MyBatis-Plus | 3.5.15 |
-| MySQL | 8.4.8 |
+| MySQL | 8.4.8（Aiven 云数据库） |
 | MySQL Connector | mysql-connector-j（由 Spring Boot 管理） |
 
 ## 项目结构
@@ -52,7 +52,7 @@ SpringBootDemo/
 
 - JDK 17+
 - Maven 3.6+（或使用项目自带的 `mvnw`）
-- MySQL 8.0+ 数据库
+- MySQL 8.0+ 数据库（推荐 Aiven 免费实例）
 
 ### 1. 配置数据库
 
