@@ -1,6 +1,6 @@
 # SpringBootDemo
 
-一个基于 **Spring Boot 4 + MyBatis-Plus + Aiven MySQL** 的产品查询演示项目，适合 Java / Spring Boot 初学者学习和参考。
+一个基于 **Spring Boot 4 + MyBatis-Plus + MySQL 8.4** 的 Java 后端开发学习项目，适合 Java / Spring Boot 初学者学习和参考。
 
 ## 功能
 
@@ -14,8 +14,8 @@
 | Spring Boot | 4.1.0 |
 | Java | 17 |
 | MyBatis-Plus | 3.5.15 |
-| MySQL Connector | 最新（mysql-connector-j） |
-| 数据库 | Aiven Cloud MySQL |
+| MySQL | 8.4.8 |
+| MySQL Connector | mysql-connector-j（由 Spring Boot 管理） |
 
 ## 项目结构
 
@@ -52,7 +52,7 @@ SpringBootDemo/
 
 - JDK 17+
 - Maven 3.6+（或使用项目自带的 `mvnw`）
-- 一个 MySQL 数据库（推荐 Aiven 免费实例）
+- MySQL 8.0+ 数据库
 
 ### 1. 配置数据库
 
@@ -116,4 +116,4 @@ curl http://localhost:8080/api/products/queryByName?name=键盘
 
 [MIT License](LICENSE)
 
-本项目的初衷是帮助 Java 初学者快速上手 Spring Boot + MyBatis-Plus 开发。任何人都可以**免费学习、使用、修改和分发**。
+本项目是一个 Java 后端开发学习项目，任何人都可以**免费学习、使用、修改和分发**。
