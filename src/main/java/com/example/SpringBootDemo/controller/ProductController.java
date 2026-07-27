@@ -1,12 +1,11 @@
 package com.example.SpringBootDemo.controller;
 
+import com.example.SpringBootDemo.common.Result;
 import com.example.SpringBootDemo.dto.ProductDTO;
+import com.example.SpringBootDemo.entity.Product;
 import com.example.SpringBootDemo.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -17,12 +16,36 @@ public class ProductController {
     private ProductService productService;
 
     @GetMapping("/list")
-    public List<ProductDTO> getProductList() {
-        return productService.getProductList();
+    public Result<List<ProductDTO>> getProductList() {
+        return Result.success(productService.getProductList());
     }
 
     @GetMapping("/queryByName")
-    public List<ProductDTO> getProductByName(@RequestParam String name) {
-        return productService.getProductByName(name);
+    public Result<List<ProductDTO>> getProductByName(@RequestParam String name) {
+        return Result.success(productService.getProductByName(name));
+    }
+
+    @PostMapping("/add")
+    public Result<ProductDTO> addProduct(@RequestBody ProductDTO productDTO){
+        return Result.success(productService.addProduct(productDTO));
+    }
+
+    @PostMapping("/update")
+    public Result<ProductDTO> updateProduct(@RequestBody ProductDTO productDTO){
+        return Result.success(productService.updateProduct(productDTO));
+    }
+
+    @DeleteMapping("/{id}")
+    public Result<Long> deleteProductById(@PathVariable long id){
+        return Result.success(productService.deleteProductById(id));
+    }
+
+    @GetMapping("/{id}")
+    public Result<ProductDTO> getProductById(@PathVariable long id){
+        ProductDTO productDTO = productService.getProductById(id);
+        if (productDTO == null) {
+            return Result.error(404, "产品不存在");
+        }
+        return Result.success(productDTO);
     }
 }

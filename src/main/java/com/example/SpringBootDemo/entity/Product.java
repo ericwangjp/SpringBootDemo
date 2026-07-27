@@ -8,6 +8,7 @@ public class Product {
     private BigDecimal price;
     private String description;
     private Integer stock;
+    private Long userId;
 
     public Long getId() {
         return id;
@@ -47,5 +48,13 @@ public class Product {
 
     public void setStock(Integer stock) {
         this.stock = stock;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

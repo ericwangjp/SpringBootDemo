@@ -1,5 +1,6 @@
 package com.example.SpringBootDemo.controller;
 
+import com.example.SpringBootDemo.common.Result;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -18,22 +19,22 @@ public class HelloController {
      */
 
     @GetMapping("/hello")
-    public String hello() {
-        return "Hello World from Spring Boot 4";
+    public Result<String> hello() {
+        return Result.success("Hello World from Spring Boot 4");
     }
 
     // GET http://localhost:8080/api/users/1
     @GetMapping("/users/{id}")
-    public Map<String, Object> getUser(@PathVariable Long id) {
+    public Result<Map<String, Object>> getUser(@PathVariable Long id) {
         Map<String, Object> u = new HashMap<>();
         u.put("id", id);
         u.put("name", "测试用户");
-        return u;   // Spring Boot 自动转成 JSON
+        return Result.success(u);   // Spring Boot 自动转成 JSON
     }
 
     // POST http://localhost:8080/api/echo   请求体 {"msg":"hi"}
     @PostMapping("/echo")
-    public Map<String, Object> echo(@RequestBody Map<String, Object> body) {
-        return body;  // 原样返回
+    public Result<Map<String, Object>> echo(@RequestBody Map<String, Object> body) {
+        return Result.success(body);  // 原样返回
     }
 }

@@ -26,6 +26,43 @@ public class ProductService {
         productDTO.setId(product.getId());
         productDTO.setName(product.getName());
         productDTO.setPrice(product.getPrice());
+        productDTO.setStock(product.getStock());
+        productDTO.setUserId(product.getUserId());
         return productDTO;
+    }
+
+    public ProductDTO addProduct(ProductDTO productDTO){
+        Product product = new Product();
+        product.setName(productDTO.getName());
+        product.setPrice(productDTO.getPrice());
+        product.setStock(productDTO.getStock());
+        product.setUserId(productDTO.getUserId());
+        productMapper.insert(product);
+        productDTO.setId(product.getId());
+        return productDTO;
+    }
+
+    public ProductDTO updateProduct(ProductDTO productDTO){
+        Product product = new Product();
+        product.setId(productDTO.getId());
+        product.setName(productDTO.getName());
+        product.setPrice(productDTO.getPrice());
+        product.setStock(productDTO.getStock());
+        product.setUserId(productDTO.getUserId());
+        productMapper.update(product);
+        return productDTO;
+    }
+
+    public long deleteProductById(long id){
+        productMapper.deleteById(id);
+        return id;
+    }
+
+    public ProductDTO getProductById(long id) {
+        Product product = productMapper.selectById(id);
+        if (product == null) {
+            return null;
+        }
+        return getProductDTO(product);
     }
 }

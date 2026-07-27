@@ -114,12 +114,12 @@ curl http://localhost:8080/api/products/queryByName?name=键盘
 # 新增产品
 curl -X POST http://localhost:8080/api/products/add \
   -H "Content-Type: application/json" \
-  -d '{"name":"测试商品","price":99.00,"stock":10}'
+  -d '{"name":"测试商品","price":99.00,"stock":10,"userId":1}'
 
 # 更新产品
 curl -X POST http://localhost:8080/api/products/update \
   -H "Content-Type: application/json" \
-  -d '{"id":1,"name":"新名字","price":199.00,"stock":50}'
+  -d '{"id":1,"name":"新名字","price":199.00,"stock":50,"userId":1}'
 
 # 删除产品
 curl -X DELETE http://localhost:8080/api/products/1
@@ -132,8 +132,8 @@ curl -X DELETE http://localhost:8080/api/products/1
 | GET | `/api/products/list` | 无 | 获取所有产品列表 |
 | GET | `/api/products/{id}` | `id`（路径参数） | 按 ID 查询产品 |
 | GET | `/api/products/queryByName` | `name`（必填） | 按产品名称模糊搜索 |
-| POST | `/api/products/add` | JSON body：`name`、`price`、`stock` | 新增产品 |
-| POST | `/api/products/update` | JSON body：`id`、`name`、`price`、`stock` | 更新产品 |
+| POST | `/api/products/add` | JSON body：`name`、`price`、`stock`、`userId` | 新增产品 |
+| POST | `/api/products/update` | JSON body：`id`、`name`、`price`、`stock`、`userId` | 更新产品 |
 | DELETE | `/api/products/{id}` | `id`（路径参数） | 删除产品 |
 
 ## 开源协议

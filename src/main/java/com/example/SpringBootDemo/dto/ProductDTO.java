@@ -6,6 +6,8 @@ public class ProductDTO {
     private Long id;
     private String name;
     private BigDecimal price;
+    private Integer stock;
+    private Long userId;
 
     public Long getId() {
         return id;
@@ -29,5 +31,21 @@ public class ProductDTO {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }
