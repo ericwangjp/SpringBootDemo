@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: SpringBootDemo
+  profiles:
+    active: local
+
+  # ============ Aiven 云 MySQL 数据源配置 ============
+  datasource:
+    # url、username、password 均在 application-local.yaml 中，不提交到 git
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# ============ Web 服务端口 ============
+server:
+  port: 8080
+
+# ============ MyBatis-Plus 配置 ============
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
