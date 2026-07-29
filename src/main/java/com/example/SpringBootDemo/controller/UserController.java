@@ -24,8 +24,8 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public Result<Void> login(@Valid @RequestBody UserDTO userDTO) {
-        userService.login(userDTO);
-        return Result.success(null);
+    public Result<String> login(@Valid @RequestBody UserDTO userDTO) {
+        String token = userService.login(userDTO);
+        return Result.success(token);
     }
 }

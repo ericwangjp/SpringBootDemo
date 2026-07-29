@@ -5,6 +5,7 @@ import com.example.SpringBootDemo.dto.UserDTO;
 import com.example.SpringBootDemo.entity.User;
 import com.example.SpringBootDemo.exception.BusinessException;
 import com.example.SpringBootDemo.mapper.UserMapper;
+import com.example.SpringBootDemo.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,8 @@ public class UserService {
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private JwtUtil jwtUtil;
 
     public Long register(UserDTO dto) {
         User exist = userMapper.selectByUsername(dto.getUsername());
@@ -33,13 +36,14 @@ public class UserService {
         return user.getId();
     }
 
-    public void login(UserDTO userDTO) {
-        User exist = userMapper.selectByUsername(userDTO.getUsername());
-        if (exist == null) {
+    public String login(UserDTO userDTO) {
+        User user = userMapper.selectByUsername(userDTO.getUsername());
+        if (user == null) {
             throw new BusinessException(ErrorCode.UNAUTHORIZED.getCode(), "用户名或密码错误");
         }
-        if (!exist.getPassword().equals(userDTO.getPassword())) {
+        if (!user.getPassword().equals(userDTO.getPassword())) {
             throw new BusinessException(ErrorCode.UNAUTHORIZED.getCode(), "用户名或密码错误");
         }
+        return jwtUtil.generateToken(user.getUsername(), user.getId());
     }
 }
