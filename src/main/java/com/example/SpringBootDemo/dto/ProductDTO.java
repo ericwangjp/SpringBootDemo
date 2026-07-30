@@ -1,12 +1,19 @@
 package com.example.SpringBootDemo.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.math.BigDecimal;
 
 public class ProductDTO {
+    @Schema(description = "商品id", example = "1")
     private Long id;
+    @Schema(description = "商品名称", example = "机械键盘")
     private String name;
+    @Schema(description = "商品价格（元）", example = "199.00")
     private BigDecimal price;
+    @Schema(description = "库存")
     private Integer stock;
+    @Schema(description = "关联用户id")
     private Long userId;
 
     public Long getId() {

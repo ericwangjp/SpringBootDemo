@@ -19,6 +19,11 @@ public class InterceptorConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/api/user/login",              //    登录（拿 token 用）
                         "/api/user/register",           //    注册
-                        "/api/hello");                  //    公开测试接口
+                        "/api/hello",                  //    公开测试接口
+                        "/swagger-ui.html",      // 文档页入口
+                        "/swagger-ui/**",        // 文档页静态资源（css/js）
+                        "/v3/api-docs",          // OpenAPI JSON（Swagger UI 拉的接口）
+                        "/v3/api-docs/**",       // 分组等子路径
+                        "/webjars/**");          // 依赖的 webjars 资源
     }
 }
