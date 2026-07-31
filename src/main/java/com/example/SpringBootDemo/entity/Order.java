@@ -7,7 +7,7 @@ public class Order {
     private Long id;
     private Long userId;
     private BigDecimal totalPrice;
-    private String status;
+    private Integer status;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -34,11 +34,11 @@ public class Order {
         this.totalPrice = totalPrice;
     }
 
-    public String getStatus() {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 
