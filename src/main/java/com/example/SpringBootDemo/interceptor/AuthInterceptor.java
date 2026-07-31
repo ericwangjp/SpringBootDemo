@@ -17,6 +17,10 @@ public class AuthInterceptor implements HandlerInterceptor {
     // 重写 preHandle：Controller 之前执行，返回 true 放行 / false 拦截
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        // 预检 OPTIONS 直接放行：它没有 Authorization 头，不该被拦截器拦
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
         String token = request.getHeader("Authorization");
         if (token == null || !token.startsWith("Bearer ")) {
             throw new BusinessException(ErrorCode.UNAUTHORIZED.getCode(), "未登录或 token 缺失");
